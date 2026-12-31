@@ -19,6 +19,13 @@ class RendererTest(SoundlabCase):
             seam = np.abs(np.diff(twice, 2))[len(x) - 4:len(x) + 4].max()
             self.assertLessEqual(seam, np.abs(np.diff(x, 2)).max() * 1.05, wave)
 
+    def test_start_shifts_a_continuous_loop_layer(self):
+        def rendered(start):
+            layer = {"freq": 200, "gain": [0, 1, 0], "start": start}
+            return soundlab.render(soundlab.read_spec({"loop": 2, "layers": [layer]}), 0)[0]
+
+        np.testing.assert_allclose(rendered(0.5), np.roll(rendered(0), soundlab.SR // 2), atol=1e-6)
+
     def test_loop_loudness_is_even(self):
         x = soundlab.render(soundlab.read_spec({"loop": 4, "layers": [{"wave": "noise"}]}), 1)[0]
         levels = [np.sqrt(np.mean(p ** 2)) for p in np.array_split(x, 20)]

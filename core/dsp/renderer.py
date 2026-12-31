@@ -42,7 +42,7 @@ def render(spec: SoundSpec, seed: int) -> np.ndarray:
     for i, l in enumerate(spec.layers):
         rng = np.random.default_rng([seed, i])
         if l.duration is None:
-            x, starts = render_layer(l, rng, total, loop_n, pre_n), [0]
+            x, starts = render_layer(l, rng, total, loop_n, pre_n + round(l.start * SR)), [0]
         else:
             x = render_layer(l, rng, max(2, round(l.duration * SR)))
             first = pre_n + round(l.start * SR)

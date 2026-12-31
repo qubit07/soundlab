@@ -1,0 +1,135 @@
+{
+  "ui_click": {"category": "ui", "description": "Short, dry button click", "peak_db": -6, "layers": [
+    {"wave": "sine", "freq": [1800, 900], "duration": 0.04}, {"wave": "noise", "duration": 0.015, "highpass": 3000, "gain": 0.5}]},
+  "ui_hover": {"category": "ui", "description": "Very soft tick when the pointer enters a control", "peak_db": -14, "layers": [
+    {"wave": "sine", "freq": 1250, "duration": 0.035, "attack": 0.004}]},
+  "ui_confirm": {"category": "ui", "description": "Two rising tones, accepted", "peak_db": -5, "layers": [
+    {"wave": "triangle", "freq": "E5", "duration": 0.12}, {"wave": "triangle", "freq": "B5", "start": 0.08, "duration": 0.25}], "reverb": {"time": 0.4, "mix": 0.1}},
+  "ui_cancel": {"category": "ui", "description": "Two falling tones, back or closed", "peak_db": -5, "layers": [
+    {"wave": "triangle", "freq": "B4", "duration": 0.12}, {"wave": "triangle", "freq": "E4", "start": 0.08, "duration": 0.22}], "reverb": {"time": 0.4, "mix": 0.1}},
+  "ui_error": {"category": "ui", "description": "Low double buzz, not allowed", "peak_db": -5, "layers": [
+    {"wave": "square", "freq": 155, "duration": 0.11, "sustain": 0.8, "decay": 0.05, "lowpass": 1600}, {"wave": "square", "freq": 130, "start": 0.14, "duration": 0.18, "sustain": 0.8, "decay": 0.05, "release": 0.05, "lowpass": 1600}]},
+  "notification": {"category": "ui", "description": "Friendly bell for a message or a new quest", "peak_db": -4, "layers": [
+    {"freq": "G5", "duration": 0.7, "fm_ratio": 3.5, "fm_index": [1.5, 0]}, {"freq": "D6", "start": 0.13, "duration": 1.0, "fm_ratio": 3.5, "fm_index": [1.5, 0]}], "reverb": {"time": 0.9, "mix": 0.2}},
+  "typewriter": {"category": "ui", "description": "One blip for dialogue text; generate variations", "peak_db": -10, "layers": [
+    {"wave": "square", "freq": 420, "duration": 0.045, "duty": 0.3, "lowpass": 2500}]},
+
+  "coin": {"category": "pickup", "description": "Classic two-note coin", "peak_db": -4, "layers": [
+    {"wave": "square", "freq": "B5", "arp": [0, 5], "arp_step": 0.07, "duration": 0.42, "hold": 0.07, "duty": 0.5, "lowpass": 9000}]},
+  "pickup": {"category": "pickup", "description": "Item picked up, quick rising pop", "peak_db": -4, "layers": [
+    {"wave": "triangle", "freq": [420, 1100], "duration": 0.14, "attack": 0.005}, {"wave": "sine", "freq": 1650, "start": 0.07, "duration": 0.16, "gain": 0.5}]},
+  "gem": {"category": "pickup", "description": "Glassy sparkle for something rare", "peak_db": -4, "layers": [
+    {"freq": "E6", "duration": 0.5, "fm_ratio": 2.76, "fm_index": [2, 0]}, {"freq": "B6", "start": 0.06, "duration": 0.6, "fm_ratio": 2.76, "fm_index": [2, 0], "gain": 0.7}, {"freq": "E7", "start": 0.12, "duration": 0.8, "gain": 0.4}], "reverb": {"time": 1.2, "mix": 0.3, "damp": 8000}},
+  "powerup": {"category": "pickup", "description": "Rising arpeggio, stronger now", "peak_db": -3, "layers": [
+    {"wave": "square", "freq": "C5", "arp": [0, 4, 7, 12, 16, 19, 24], "arp_step": 0.06, "duration": 0.75, "hold": 0.4, "duty": [0.2, 0.5], "lowpass": 7000}, {"wave": "triangle", "freq": "C4", "arp": [0, 4, 7, 12, 16, 19, 24], "arp_step": 0.06, "duration": 0.75, "hold": 0.4}], "echo": {"time": 0.12, "feedback": 0.35, "mix": 0.25}},
+  "heal": {"category": "pickup", "description": "Warm, soft shimmer for restored health", "peak_db": -4, "layers": [
+    {"freq": "C5", "duration": 0.9, "attack": 0.08}, {"freq": "E5", "start": 0.1, "duration": 0.9, "attack": 0.08}, {"freq": "G5", "start": 0.2, "duration": 1.0, "attack": 0.08}, {"freq": "C6", "start": 0.3, "duration": 1.2, "attack": 0.08, "gain": 0.7, "vibrato_rate": 6, "vibrato_depth": 0.2}], "reverb": {"time": 1.5, "mix": 0.35}},
+
+  "level_up": {"category": "jingle", "description": "Short fanfare", "peak_db": -2, "layers": [
+    {"wave": "square", "freq": "G4", "duration": 0.13, "sustain": 0.6, "lowpass": 5000}, {"wave": "square", "freq": "C5", "start": 0.12, "duration": 0.13, "sustain": 0.6, "lowpass": 5000}, {"wave": "square", "freq": "E5", "start": 0.24, "duration": 0.13, "sustain": 0.6, "lowpass": 5000}, {"wave": "square", "freq": "G5", "start": 0.36, "duration": 0.9, "hold": 0.2, "lowpass": 5000, "vibrato_rate": 6, "vibrato_depth": 0.15}, {"wave": "saw", "freq": "C4", "start": 0.36, "duration": 0.9, "hold": 0.2, "lowpass": 2200, "gain": 0.7}, {"wave": "saw", "freq": "E4", "start": 0.36, "duration": 0.9, "hold": 0.2, "lowpass": 2200, "gain": 0.5}], "reverb": {"time": 1.0, "mix": 0.2}},
+  "victory": {"category": "jingle", "description": "Longer fanfare for a finished level", "peak_db": -2, "layers": [
+    {"wave": "saw", "freq": "C5", "duration": 0.14, "sustain": 0.7, "lowpass": 4500}, {"wave": "saw", "freq": "C5", "start": 0.16, "duration": 0.14, "sustain": 0.7, "lowpass": 4500}, {"wave": "saw", "freq": "C5", "start": 0.32, "duration": 0.14, "sustain": 0.7, "lowpass": 4500}, {"wave": "saw", "freq": "E5", "start": 0.48, "duration": 0.3, "sustain": 0.7, "lowpass": 4500}, {"wave": "saw", "freq": "D5", "start": 0.8, "duration": 0.14, "sustain": 0.7, "lowpass": 4500}, {"wave": "saw", "freq": "G5", "start": 0.96, "duration": 1.6, "hold": 0.5, "lowpass": [5000, 1500], "vibrato_rate": 5.5, "vibrato_depth": 0.15}, {"wave": "saw", "freq": "C4", "start": 0.96, "duration": 1.6, "hold": 0.5, "lowpass": [2500, 800]}, {"wave": "saw", "freq": "E4", "start": 0.96, "duration": 1.6, "hold": 0.5, "lowpass": [2500, 800], "gain": 0.8}, {"wave": "triangle", "freq": "C3", "start": 0.96, "duration": 1.6, "hold": 0.5}], "reverb": {"time": 1.6, "mix": 0.25}},
+  "game_over": {"category": "jingle", "description": "Slow falling phrase, lost", "peak_db": -3, "layers": [
+    {"wave": "triangle", "freq": "G4", "duration": 0.35, "sustain": 0.5}, {"wave": "triangle", "freq": "Eb4", "start": 0.32, "duration": 0.35, "sustain": 0.5}, {"wave": "triangle", "freq": "C4", "start": 0.64, "duration": 0.35, "sustain": 0.5}, {"wave": "triangle", "freq": ["B3", "B3", "G3"], "start": 0.96, "duration": 1.4, "hold": 0.3, "vibrato_rate": 5, "vibrato_depth": 0.4}, {"wave": "saw", "freq": "G2", "start": 0.96, "duration": 1.4, "hold": 0.3, "lowpass": 700, "gain": 0.6}], "reverb": {"time": 1.6, "mix": 0.3}},
+
+  "jump": {"category": "movement", "description": "Arcade jump, rising sweep", "peak_db": -5, "layers": [
+    {"wave": "square", "freq": [190, 620], "duration": 0.22, "hold": 0.06, "duty": 0.25, "lowpass": 5000}]},
+  "double_jump": {"category": "movement", "description": "Higher and airier than jump", "peak_db": -5, "layers": [
+    {"wave": "square", "freq": [330, 980], "duration": 0.2, "hold": 0.05, "duty": 0.25, "lowpass": 5000}, {"wave": "noise", "duration": 0.18, "attack": 0.03, "bandpass": [1200, 4500], "gain": 0.8}]},
+  "land": {"category": "movement", "description": "Body lands on the ground, dull thud", "peak_db": -4, "layers": [
+    {"wave": "sine", "freq": [130, 48], "duration": 0.18}, {"wave": "brown", "duration": 0.12, "lowpass": 900, "gain": 1.4}]},
+  "dash": {"category": "movement", "description": "Fast whoosh", "peak_db": -4, "layers": [
+    {"wave": "noise", "duration": 0.32, "attack": 0.06, "bandpass": [[0, 500], [0.3, 3200], [1, 600]], "resonance": 0.4}]},
+  "footstep_stone": {"category": "movement", "description": "Hard step; generate variations", "peak_db": -8, "layers": [
+    {"wave": "noise", "duration": 0.05, "bandpass": 2300, "gain": 1.2}, {"wave": "sine", "freq": [180, 90], "duration": 0.06, "gain": 0.5}, {"wave": "noise", "start": 0.045, "duration": 0.05, "bandpass": 3200, "gain": 0.4}]},
+  "footstep_grass": {"category": "movement", "description": "Soft rustling step; generate variations", "peak_db": -10, "layers": [
+    {"wave": "pink", "duration": 0.16, "attack": 0.02, "highpass": 1200, "lowpass": 7000}, {"wave": "brown", "duration": 0.09, "lowpass": 350, "gain": 0.8}, {"wave": "dust", "duration": 0.15, "density": 300, "highpass": 3000, "gain": 0.3}]},
+  "footstep_wood": {"category": "movement", "description": "Hollow step on planks; generate variations", "peak_db": -8, "layers": [
+    {"wave": "sine", "freq": [230, 165], "duration": 0.11}, {"wave": "sine", "freq": 410, "duration": 0.06, "gain": 0.4}, {"wave": "noise", "duration": 0.03, "lowpass": 2500, "gain": 0.8}]},
+  "footstep_gravel": {"category": "movement", "description": "Crunching step; generate variations", "peak_db": -8, "layers": [
+    {"wave": "dust", "duration": 0.2, "attack": 0.015, "density": 900, "bandpass": 3000, "resonance": 0.4}, {"wave": "noise", "duration": 0.12, "attack": 0.01, "bandpass": 1800, "gain": 0.5}]},
+  "footstep_snow": {"category": "movement", "description": "Muffled squeaky step; generate variations", "peak_db": -10, "layers": [
+    {"wave": "noise", "duration": 0.22, "attack": 0.03, "bandpass": [900, 1700], "resonance": 0.5, "tremolo_rate": 55, "tremolo_depth": 0.7}, {"wave": "brown", "duration": 0.12, "lowpass": 300, "gain": 0.7}]},
+  "footstep_metal": {"category": "movement", "description": "Ringing step on a grate; generate variations", "peak_db": -8, "layers": [
+    {"freq": 520, "duration": 0.22, "fm_ratio": 1.73, "fm_index": [3, 0.3], "gain": 0.5}, {"wave": "noise", "duration": 0.03, "highpass": 1500, "gain": 1.2}]},
+  "splash": {"category": "movement", "description": "Something falls into water", "peak_db": -4, "layers": [
+    {"wave": "noise", "duration": 0.6, "attack": 0.01, "bandpass": [2800, 700], "gain": 1.2}, {"wave": "dust", "start": 0.1, "duration": 0.7, "density": 90, "bandpass": 1500, "resonance": 0.85, "gain": 0.6}, {"wave": "sine", "freq": [260, 90], "duration": 0.14, "gain": 0.6}]},
+
+  "hit": {"category": "combat", "description": "Light hit on an enemy", "peak_db": -3, "layers": [
+    {"wave": "noise", "duration": 0.09, "lowpass": [6000, 800], "gain": 1.5}, {"wave": "square", "freq": [320, 90], "duration": 0.12, "lowpass": 2500, "gain": 0.7}]},
+  "punch": {"category": "combat", "description": "Heavy body blow", "peak_db": -2, "drive": 1, "layers": [
+    {"wave": "sine", "freq": [170, 45], "duration": 0.22}, {"wave": "noise", "duration": 0.06, "bandpass": 1400, "gain": 1.6}]},
+  "hurt": {"category": "combat", "description": "Player takes damage", "peak_db": -3, "layers": [
+    {"wave": "saw", "freq": [520, 130], "duration": 0.28, "lowpass": [4500, 900]}, {"wave": "retro", "freq": [6000, 1500], "duration": 0.15, "gain": 0.5}]},
+  "enemy_death": {"category": "combat", "description": "Enemy dissolves, arcade style", "peak_db": -3, "layers": [
+    {"wave": "square", "freq": [600, 55], "duration": 0.55, "duty": 0.4, "vibrato_rate": 22, "vibrato_depth": 3, "lowpass": 4000}, {"wave": "retro", "freq": [5000, 300], "duration": 0.5, "gain": 0.6}]},
+  "sword_swing": {"category": "combat", "description": "Blade through air, no contact", "peak_db": -6, "layers": [
+    {"wave": "noise", "duration": 0.24, "attack": 0.08, "bandpass": [[0, 900], [0.45, 5200], [1, 1500]], "resonance": 0.6}]},
+  "sword_clash": {"category": "combat", "description": "Metal on metal", "peak_db": -3, "layers": [
+    {"freq": 1130, "duration": 0.9, "fm_ratio": 1.41, "fm_index": [5, 0.5], "gain": 0.7}, {"freq": 2710, "duration": 0.6, "fm_ratio": 1.83, "fm_index": [3, 0], "gain": 0.45}, {"wave": "noise", "duration": 0.03, "highpass": 2500, "gain": 1.8}], "reverb": {"time": 0.7, "mix": 0.15, "damp": 7000}},
+  "bow_shot": {"category": "combat", "description": "Bowstring and arrow", "peak_db": -4, "layers": [
+    {"wave": "saw", "freq": [210, 150], "duration": 0.13, "lowpass": [2600, 400], "vibrato_rate": 38, "vibrato_depth": 1}, {"wave": "noise", "start": 0.03, "duration": 0.25, "attack": 0.03, "bandpass": [4200, 1500], "gain": 0.8}]},
+  "laser": {"category": "combat", "description": "Sci-fi shot, falling sweep", "peak_db": -4, "layers": [
+    {"wave": "square", "freq": [[0, 1700], [0.4, 420], [1, 130]], "duration": 0.24, "duty": [0.5, 0.2], "lowpass": 8000}]},
+  "gunshot": {"category": "combat", "description": "Pistol with a short room tail", "peak_db": -1, "drive": 3, "layers": [
+    {"wave": "noise", "duration": 0.18, "attack": 0, "lowpass": [12000, 700], "gain": 2.5}, {"wave": "sine", "freq": [190, 42], "duration": 0.16, "attack": 0, "gain": 1.2}], "reverb": {"time": 0.9, "mix": 0.3, "damp": 3000}},
+  "reload": {"category": "combat", "description": "Magazine out, in, and slide", "peak_db": -5, "layers": [
+    {"wave": "noise", "duration": 0.03, "bandpass": 2600, "gain": 1.3}, {"freq": 640, "duration": 0.05, "fm_ratio": 1.7, "fm_index": 3, "gain": 0.3}, {"wave": "noise", "start": 0.32, "duration": 0.05, "bandpass": 1500, "gain": 1.6}, {"wave": "sine", "freq": [210, 120], "start": 0.32, "duration": 0.06, "gain": 0.5}, {"wave": "noise", "start": 0.58, "duration": 0.08, "attack": 0.04, "bandpass": [2000, 4200]}, {"wave": "noise", "start": 0.68, "duration": 0.04, "bandpass": 3000, "gain": 1.8}, {"freq": 880, "start": 0.68, "duration": 0.07, "fm_ratio": 1.7, "fm_index": 3, "gain": 0.35}]},
+  "explosion": {"category": "combat", "description": "Large explosion with a rumbling tail", "peak_db": -1, "drive": 4, "layers": [
+    {"wave": "noise", "duration": 0.35, "attack": 0, "lowpass": [9000, 500], "gain": 2.5}, {"wave": "brown", "duration": 1.9, "hold": 0.25, "lowpass": [2500, 200], "gain": 2}, {"wave": "pink", "duration": 1.4, "hold": 0.1, "bandpass": [1100, 350], "gain": 1.6}, {"wave": "sine", "freq": [120, 35], "duration": 0.7, "attack": 0, "gain": 0.9}, {"wave": "dust", "start": 0.3, "duration": 1.3, "hold": 0.4, "density": 45, "bandpass": 1300, "gain": 0.4}], "reverb": {"time": 1.6, "mix": 0.3, "damp": 1800}},
+  "retro_explosion": {"category": "combat", "description": "8-bit explosion", "peak_db": -2, "layers": [
+    {"wave": "retro", "freq": [7000, 350], "duration": 0.7, "hold": 0.08}], "bits": 5},
+
+  "magic_cast": {"category": "magic", "description": "Spell is cast, rising shimmer", "peak_db": -3, "layers": [
+    {"freq": [320, 1250], "duration": 0.6, "attack": 0.12, "fm_ratio": 2.01, "fm_index": [0.5, 4], "vibrato_rate": 11, "vibrato_depth": 0.6}, {"wave": "noise", "duration": 0.7, "attack": 0.25, "bandpass": [900, 6500], "resonance": 0.6, "gain": 0.8}, {"freq": "E6", "start": 0.4, "duration": 0.7, "fm_ratio": 3.5, "fm_index": [2, 0], "gain": 0.4}], "reverb": {"time": 1.4, "mix": 0.35}},
+  "fireball": {"category": "magic", "description": "Burning projectile is launched", "peak_db": -2, "drive": 1, "layers": [
+    {"wave": "pink", "duration": 0.9, "attack": 0.05, "lowpass": [[0, 500], [0.2, 3200], [1, 350]], "gain": 1.6}, {"wave": "noise", "duration": 0.6, "attack": 0.04, "bandpass": [1800, 500], "gain": 1.5, "tremolo_rate": 23, "tremolo_depth": 0.5}, {"wave": "sine", "freq": [140, 55], "duration": 0.35, "gain": 0.7}]},
+  "ice": {"category": "magic", "description": "Freezing, brittle crystals", "peak_db": -4, "layers": [
+    {"wave": "dust", "duration": 0.7, "density": 130, "bandpass": 5200, "resonance": 0.85}, {"freq": 2350, "duration": 0.6, "fm_ratio": 2.41, "fm_index": [3, 0], "gain": 0.35}, {"freq": 3170, "start": 0.09, "duration": 0.7, "fm_ratio": 1.93, "fm_index": [2, 0], "gain": 0.3}], "reverb": {"time": 1.3, "mix": 0.3, "damp": 9000}},
+  "shield": {"category": "magic", "description": "Energy shield switches on", "peak_db": -4, "layers": [
+    {"wave": "saw", "freq": [90, 220], "duration": 0.7, "attack": 0.1, "lowpass": [400, 2600], "resonance": 0.7, "tremolo_rate": 28, "tremolo_depth": 0.4}, {"freq": 660, "duration": 0.8, "attack": 0.15, "fm_ratio": 1.5, "fm_index": 1.5, "gain": 0.4}], "reverb": {"time": 0.8, "mix": 0.2}},
+  "teleport": {"category": "magic", "description": "Vanish and reappear", "peak_db": -3, "layers": [
+    {"wave": "sine", "freq": [[0, 220], [0.45, 2400], [0.5, 2400], [1, 160]], "duration": 0.9, "attack": 0.05, "hold": 0.4, "vibrato_rate": 26, "vibrato_depth": 1.5}, {"wave": "noise", "duration": 0.9, "attack": 0.35, "bandpass": [[0, 600], [0.45, 7000], [1, 500]], "resonance": 0.6, "gain": 0.8}], "echo": {"time": 0.09, "feedback": 0.5, "mix": 0.35}, "reverb": {"time": 1.0, "mix": 0.2}},
+
+  "door_open": {"category": "world", "description": "Wooden door: latch, then creak", "peak_db": -4, "layers": [
+    {"wave": "noise", "duration": 0.035, "bandpass": 1900, "gain": 1.3}, {"wave": "sine", "freq": [200, 120], "duration": 0.07, "gain": 0.6}, {"wave": "saw", "freq": [[0, 62], [0.4, 105], [0.7, 80], [1, 125]], "start": 0.14, "duration": 0.75, "attack": 0.1, "sustain": 0.7, "release": 0.2, "vibrato_rate": 9, "vibrato_depth": 1.5, "bandpass": [900, 1500], "resonance": 0.75, "gain": 0.9}], "reverb": {"time": 0.6, "mix": 0.12}},
+  "door_close": {"category": "world", "description": "Wooden door falls shut", "peak_db": -3, "layers": [
+    {"wave": "sine", "freq": [125, 58], "duration": 0.25}, {"wave": "brown", "duration": 0.16, "lowpass": 1300, "gain": 1.6}, {"wave": "noise", "start": 0.05, "duration": 0.03, "bandpass": 2300, "gain": 0.8}], "reverb": {"time": 0.7, "mix": 0.18}},
+  "chest_open": {"category": "world", "description": "Lid opens, then a small sparkle", "peak_db": -3, "layers": [
+    {"wave": "noise", "duration": 0.04, "bandpass": 1700, "gain": 1.3}, {"wave": "saw", "freq": [75, 130], "start": 0.05, "duration": 0.35, "attack": 0.05, "bandpass": 1100, "resonance": 0.7, "gain": 0.6}, {"wave": "triangle", "freq": "C5", "arp": [0, 4, 7, 11, 12], "arp_step": 0.07, "start": 0.38, "duration": 0.9, "hold": 0.3, "gain": 0.7}], "reverb": {"time": 1.1, "mix": 0.25}},
+  "switch": {"category": "world", "description": "Lever or mechanical switch", "peak_db": -5, "layers": [
+    {"wave": "noise", "duration": 0.025, "bandpass": 2400, "gain": 1.3}, {"wave": "sine", "freq": [300, 160], "duration": 0.05, "gain": 0.6}, {"wave": "noise", "start": 0.07, "duration": 0.03, "bandpass": 1600, "gain": 1.5}]},
+  "glass_break": {"category": "world", "description": "Pane shatters and falls", "peak_db": -3, "layers": [
+    {"wave": "noise", "duration": 0.09, "attack": 0, "highpass": 2800, "gain": 1.8}, {"wave": "dust", "start": 0.02, "duration": 0.9, "density": 220, "bandpass": 5500, "resonance": 0.88, "hold": 0.2, "gain": 1.2}, {"freq": 3400, "duration": 0.35, "fm_ratio": 1.37, "fm_index": [4, 0], "gain": 0.4}], "reverb": {"time": 0.6, "mix": 0.15, "damp": 9000}},
+  "wood_break": {"category": "world", "description": "Crate or barrel breaks", "peak_db": -2, "layers": [
+    {"wave": "noise", "duration": 0.08, "attack": 0, "lowpass": 3500, "gain": 1.8}, {"wave": "sine", "freq": [220, 95], "duration": 0.14}, {"wave": "dust", "start": 0.03, "duration": 0.45, "hold": 0.15, "density": 70, "bandpass": 900, "resonance": 0.7, "gain": 1.4}]},
+
+  "wind_loop": {"category": "ambience", "description": "Gusty wind", "loop": 10, "peak_db": -8, "layers": [
+    {"wave": "pink", "bandpass": 480, "resonance": 0.55, "wander_rate": 0.45, "wander_filter": 0.9, "wander_gain": 0.6}, {"wave": "brown", "lowpass": 260, "gain": 0.4}]},
+  "rain_loop": {"category": "ambience", "description": "Steady rain with single drops", "loop": 8, "peak_db": -8, "layers": [
+    {"wave": "noise", "highpass": 900, "lowpass": 9000, "gain": 0.45}, {"wave": "dust", "density": 160, "bandpass": 3200, "resonance": 0.75, "gain": 0.6}, {"wave": "brown", "lowpass": 400, "gain": 0.2}]},
+  "fire_loop": {"category": "ambience", "description": "Campfire or torch, crackling", "loop": 8, "peak_db": -6, "layers": [
+    {"wave": "brown", "lowpass": 420, "gain": 0.6, "wander_rate": 3, "wander_gain": 0.5}, {"wave": "pink", "bandpass": 900, "gain": 0.25, "wander_rate": 2, "wander_gain": 0.6}, {"wave": "dust", "density": 14, "bandpass": 2300, "resonance": 0.5, "gain": 1}, {"wave": "dust", "density": 45, "highpass": 3500, "gain": 0.3}]},
+  "water_loop": {"category": "ambience", "description": "Babbling stream", "loop": 8, "peak_db": -8, "layers": [
+    {"wave": "pink", "bandpass": 850, "gain": 0.8, "wander_rate": 5, "wander_filter": 0.5, "wander_gain": 0.3}, {"wave": "dust", "density": 55, "bandpass": 1150, "resonance": 0.93, "wander_rate": 12, "wander_filter": 0.8, "gain": 0.6}]},
+  "night_loop": {"category": "ambience", "description": "Quiet night with crickets", "loop": 6, "peak_db": -14, "layers": [
+    {"wave": "sine", "freq": 4300, "start": 0.3, "duration": 0.5, "attack": 0.05, "sustain": 0.8, "release": 0.1, "tremolo_rate": 32, "tremolo_depth": 1}, {"wave": "sine", "freq": 4300, "start": 1.8, "duration": 0.5, "attack": 0.05, "sustain": 0.8, "release": 0.1, "tremolo_rate": 32, "tremolo_depth": 1}, {"wave": "sine", "freq": 3850, "start": 3.5, "duration": 0.7, "attack": 0.05, "sustain": 0.8, "release": 0.1, "tremolo_rate": 27, "tremolo_depth": 1, "gain": 0.5}, {"wave": "sine", "freq": 4300, "start": 4.7, "duration": 0.5, "attack": 0.05, "sustain": 0.8, "release": 0.1, "tremolo_rate": 32, "tremolo_depth": 1}, {"wave": "pink", "lowpass": 700, "gain": 0.12}], "reverb": {"time": 1.2, "mix": 0.2}},
+  "cave_loop": {"category": "ambience", "description": "Dark cave: drone and dripping water", "loop": 12, "peak_db": -8, "layers": [
+    {"wave": "sine", "freq": 55, "tremolo_rate": 0.16, "tremolo_depth": 0.4}, {"wave": "saw", "freq": 82.5, "lowpass": 220, "gain": 0.5, "tremolo_rate": 0.25, "tremolo_depth": 0.6}, {"wave": "brown", "lowpass": 300, "gain": 0.4}, {"wave": "sine", "freq": [900, 1500], "start": 2.1, "duration": 0.07, "gain": 0.35}, {"wave": "sine", "freq": [1100, 1750], "start": 6.4, "duration": 0.06, "gain": 0.25}, {"wave": "sine", "freq": [800, 1350], "start": 9.7, "duration": 0.07, "gain": 0.3}], "reverb": {"time": 2.8, "mix": 0.5, "damp": 3000}},
+  "backrooms_loop": {"category": "ambience", "description": "Backrooms: buzzing fluorescent tubes, stale air and muffled noises in endless empty rooms", "loop": 30, "channels": 2, "peak_db": -8, "layers": [
+    {"wave": "sine", "freq": 120, "pan": -0.4, "gain": 0.5}, {"wave": "sine", "freq": 120.2, "pan": 0.4, "gain": 0.5}, {"wave": "sine", "freq": 60, "gain": 0.12},
+    {"wave": "saw", "freq": 120, "pan": -0.5, "highpass": 450, "lowpass": 4500, "drive": 1, "gain": 0.75, "wander_rate": 0.4, "wander_gain": 0.35}, {"wave": "saw", "freq": 120.133, "pan": 0.6, "highpass": 700, "lowpass": 6000, "drive": 1, "gain": 0.6, "wander_rate": 0.6, "wander_gain": 0.5},
+    {"wave": "noise", "bandpass": 5200, "gain": 0.22, "tremolo_rate": 120, "tremolo_depth": 0.8, "wander_rate": 0.8, "wander_gain": 0.5},
+    {"wave": "pink", "pan": -0.3, "bandpass": 240, "gain": 0.5, "wander_rate": 0.15, "wander_filter": 0.4, "wander_gain": 0.4}, {"wave": "brown", "pan": 0.3, "lowpass": 220, "gain": 0.45},
+    {"wave": "saw", "freq": 120, "start": 8.3, "duration": 0.35, "sustain": 0.8, "tremolo_rate": 17, "tremolo_depth": 1, "highpass": 900, "lowpass": 5000, "pan": 0.7, "gain": 0.35}, {"wave": "saw", "freq": 120, "start": 8.9, "duration": 0.12, "sustain": 0.8, "highpass": 900, "lowpass": 5000, "pan": 0.7, "gain": 0.3},
+    {"wave": "brown", "start": 17.6, "duration": 0.7, "attack": 0.02, "lowpass": 180, "pan": -0.8, "gain": 0.9}, {"wave": "sine", "freq": [82, 58], "start": 24.2, "duration": 1.8, "attack": 0.5, "pan": 0.8, "gain": 0.3}
+  ], "reverb": {"time": 2.2, "mix": 0.35, "damp": 1800}},
+  "engine_loop": {"category": "machine", "description": "Engine at idle; raise PitchScale in Godot for speed", "loop": 2, "peak_db": -5, "layers": [
+    {"wave": "saw", "freq": 48, "lowpass": 520, "resonance": 0.4, "drive": 2, "tremolo_rate": 24, "tremolo_depth": 0.45}, {"wave": "square", "freq": 24, "lowpass": 260, "gain": 0.7}, {"wave": "brown", "lowpass": 900, "gain": 0.4, "tremolo_rate": 24, "tremolo_depth": 0.8}]},
+  "hum_loop": {"category": "machine", "description": "Electric hum, sci-fi machine or terminal", "loop": 4, "peak_db": -10, "layers": [
+    {"wave": "saw", "freq": 60, "lowpass": 420, "gain": 0.7}, {"wave": "sine", "freq": 120}, {"wave": "sine", "freq": 241, "gain": 0.3, "tremolo_rate": 0.5, "tremolo_depth": 0.6}]},
+  "alarm_loop": {"category": "machine", "description": "Two-tone alarm", "loop": 1, "peak_db": -4, "layers": [
+    {"wave": "square", "freq": 880, "duration": 0.45, "sustain": 0.9, "release": 0.03, "lowpass": 4000}, {"wave": "square", "freq": 660, "start": 0.5, "duration": 0.45, "sustain": 0.9, "release": 0.03, "lowpass": 4000}], "reverb": {"time": 0.8, "mix": 0.15}},
+  "heartbeat_loop": {"category": "machine", "description": "Heartbeat for low health", "loop": 1, "peak_db": -3, "layers": [
+    {"wave": "sine", "freq": [75, 42], "start": 0.05, "duration": 0.16, "attack": 0.01}, {"wave": "sine", "freq": [65, 38], "start": 0.32, "duration": 0.2, "attack": 0.01, "gain": 0.75}]}
+}

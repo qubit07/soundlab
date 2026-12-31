@@ -1,10 +1,10 @@
 # Soundlab
 
-Soundlab erzeugt Soundeffekte und Loops als WAV-Dateien und analysiert 16-Bit-PCM-WAVs. Das Kommandozeilentool arbeitet lokal und benötigt weder Samples noch eine Game-Engine.
+Soundlab is a command-line tool for generating sound effects and loops as WAV files and analyzing 16-bit PCM WAVs. It runs locally without samples, online services, or a game engine.
 
-## Schnellstart
+## Quick start
 
-Du brauchst Python 3.10 oder neuer. Führe diese Befehle im Projektordner aus.
+With Python 3.10 or later, run these commands from the project directory.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -13,29 +13,30 @@ python soundlab.py generate --preset coin --out audio
 python soundlab.py inspect audio/coin.wav
 ```
 
-## Sounds anpassen
+## Customize sounds
+
+Generate four variations of a hit, pitched down three semitones.
 
 ```sh
 python soundlab.py generate --preset hit --pitch -3 --variations 4 --seed 7 --out audio
-python soundlab.py show hit
-python soundlab.py schema
 ```
 
-Mit `show` erhältst du die Vorlage eines Presets. Speichere das enthaltene `spec`-Objekt als JSON und passe es mithilfe von `schema` an. Für mehrere Sounds fasst du die Aufträge in einer JSON-Liste zusammen.
+To design your own sound, save the `spec` object from `python soundlab.py show hit` as `sound.json`. Run `python soundlab.py schema` to see the available parameters.
 
 ```sh
 python soundlab.py generate --spec sound.json --name click --out audio
-python soundlab.py batch sounds.json --out audio
 ```
 
-Bei gleicher Eingabe und gleichem Seed ist das Ergebnis reproduzierbar. `inspect` liefert neben Messwerten das eingebettete Rezept, das du in einer Batch-Liste wiederverwenden kannst. Beim erneuten Erzeugen einer Gruppe entfernt Soundlab überzählige eigene Varianten. Fremde Dateien werden nur mit `--force` überschrieben.
+The same input and seed reproduce the same sound. Regenerating a group removes obsolete Soundlab variations. Overwriting unrelated files requires `--force`.
 
-## Automatisierung
+## Automation
 
-Bei Erfolg gibt Soundlab JSON mit `"ok": true` aus und beendet sich mit Exitcode 0. Bei Fehlern liefert es `"ok": false`, eine Fehlermeldung und Exitcode 1. Mit `-` als Dateinamen liest Soundlab JSON von der Standardeingabe.
+Run `python soundlab.py batch sounds.json --out audio` with a JSON array of jobs, such as `[{"preset":"coin"},{"preset":"hit"}]`. You can also reuse the `recipe` returned by `inspect` as a job. Use `-` as the JSON filename to read from stdin.
 
-Für Godot gibt es einen optionalen C#-Export. Die Optionen zeigt `python soundlab.py csharp --help`.
+Commands return JSON with `"ok": true` and exit code 0 on success, or `"ok": false`, an error message, and exit code 1 on failure.
+
+For optional Godot C# export, see `python soundlab.py csharp --help`.
 
 ## Tests
 
-`python -m unittest` startet die Tests lokal. GitHub Actions führt sie bei jedem Branch-Push und bei Pull Requests nach `main` mit Python 3.10 und 3.12 aus. `python benchmark.py` misst die Laufzeiten.
+Run `python -m unittest` locally or `python benchmark.py` to measure performance. GitHub Actions runs the tests on Python 3.10 and 3.12 for branch pushes and pull requests targeting `main`.

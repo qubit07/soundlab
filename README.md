@@ -4,7 +4,7 @@ Soundlab is a command-line tool for generating sound effects and loops as WAV fi
 
 ## Quick start
 
-With Python 3.10 or later, run these commands from the project directory.
+With Python 3.12 or later, run these commands from the project directory.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -39,4 +39,4 @@ For optional Godot C# export, see `python soundlab.py csharp --help`.
 
 ## Tests
 
-Run `python -m unittest` locally or `python benchmark.py` to measure performance. GitHub Actions runs the tests on Python 3.10 and 3.12 for branch pushes and pull requests targeting `main`.
+Run `python -m unittest` locally or `python benchmark.py` to measure performance. GitHub Actions runs the tests on Python 3.12 for branch pushes and pull requests targeting `main`.

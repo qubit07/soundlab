@@ -2,7 +2,7 @@
 
 Every command prints exactly one JSON object to stdout.
 Success: {"ok": true, ...}, exit code 0. Failure: {"ok": false, "error": ...}, exit code 1.
-Needs Python 3.10+ and numpy. Start with: python soundlab.py list
+Needs Python 3.12+ and numpy. Start with: python soundlab.py list
 """
 
 import sys
